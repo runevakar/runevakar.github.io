@@ -501,6 +501,23 @@
     #weihnachten p { max-width: 39rem; text-wrap: pretty; }
     #weihnachten p + p { margin-top: 1rem; }
     #weihnachten strong { color: #e2c38a; }
+    #weihnachten .winter-story {
+      display: grid;
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: center;
+      max-width: 70rem;
+      margin: 2rem auto 0;
+    }
+    #weihnachten img {
+      width: min(100%, 27rem);
+      height: auto;
+      justify-self: center;
+      border: 1px solid rgba(201,170,106,.35);
+      box-shadow: 0 1rem 3rem #0007;
+    }
+    @media (min-width: 57rem) {
+      #weihnachten .winter-story { grid-template-columns: 2fr 3fr; text-align: left; }
+    }
 
   </style>
 </head>
@@ -564,11 +581,19 @@
 
 <section class="section" id="weihnachten" aria-labelledby="wintergruss">
   <div class="section-kicker">Weihnachten in Aldryn</div>
-  <h2 class="section-title" id="wintergruss">Hört ihr das auch?</h2>
-  <p class="section-text">Gestern Nacht haben im Hafen von Aldryn die Glocken geläutet.<br>Als der letzte Ton über dem Fjord verklang, sang draußen auf dem Wasser eine Stimme weiter.</p>
-  <p class="section-text">Heute Morgen summte das ganze Dorf dieselbe Melodie.</p>
-  <p class="section-text"><strong>Und bald, so hoffen wir, summt ihr sie mit.</strong></p>
-  <p class="section-text">Wir haben zu Weihnachten ein Lied für euch. Mehr verraten wir noch nicht&nbsp;…</p>
+  <h2 class="section-title" id="wintergruss">ONE LIGHT IN ALDRYN</h2>
+  <div class="winter-story">
+    <img src="one-light-in-aldryn-2026.webp" width="860" height="860" loading="lazy" alt="Cover von One Light in Aldryn: Ein leerer Stuhl am Feuer und eine Kerze am Fenster mit Blick auf den verschneiten Fjord">
+    <div>
+      <p class="section-text">Erinnert ihr euch an die Melodie, die über den winterlichen Fjord von Aldryn getragen wurde?</p>
+      <p class="section-text">Nun hat sie einen Namen.</p>
+      <p class="section-text">In einer Zeit, in der wir enger zusammenrücken, denken wir auch an diejenigen, deren Platz am Feuer leer geblieben ist. An gemeinsame Erinnerungen, an vertraute Stimmen und an die Menschen, die wir für immer in unseren Herzen tragen.</p>
+      <p class="section-text">Mit „One Light in Aldryn“ möchten wir euch ein ganz besonderes Weihnachtsgeschenk machen.</p>
+      <p class="section-text">Ein Lied zum Innehalten. Zum Erinnern. Zum Fühlen.</p>
+      <p class="section-text"><strong>Am <time datetime="2026-12-18">18. Dezember 2026</time> erscheint unser Weihnachtssong auf allen gängigen Streamingplattformen.</strong></p>
+      <p class="section-text">Von Herzen,<br>Eure Runevakar</p>
+    </div>
+  </div>
 </section>
 
 <section class="section dark-alt" id="neues-album" aria-labelledby="album-announcement-title">
