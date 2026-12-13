@@ -7,7 +7,7 @@
 <title>Musik & Discografie | Runevakar</title>
 
 <meta name="description"
-content="Die offizielle Discografie von Runevakar: Eldur, Aska, Chronicles of Aldryn und weitere Veröffentlichungen.">
+content="Die offizielle Discografie von Runevakar: Eldur, Aska, Chronicles of Aldryn, Blood of the Keepers – Rave Edition und I Gave You My Word.">
 
 <style>
 
@@ -243,13 +243,23 @@ a {
   margin-bottom: 20px;
 }
 
-.more-releases p {
-  max-width: 700px;
-  margin: auto;
-  color: #cec9be;
-  font-size: 18px;
-  line-height: 1.8;
+.intro a { color: #e2c38a; text-underline-offset: .22em; }
+.single-grid {
+  max-width: 1050px;
+  margin: 2.5rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 2rem;
 }
+.single-grid article {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid rgba(201,170,106,.5);
+  padding-top: 2rem;
+}
+.single-grid .album-type { margin-bottom: 1rem; letter-spacing: 1.5px; }
+.single-grid h3 { font-size: clamp(1.5rem, 3vw, 2rem); text-wrap: balance; margin-bottom: 1rem; }
+.single-grid .streaming { margin-top: auto; }
 
 footer {
   padding: 45px 20px;
@@ -415,7 +425,7 @@ THE SOUND OF RUNEVAKAR
 Von den ersten Klängen von <strong>Eldur</strong>
 über <strong>Aska</strong> bis zur Welt von
 <strong>Chronicles of Aldryn</strong>:
-Entdecke die Musik und Veröffentlichungen von Runevakar.
+Entdecke die Alben und <a href="#singles">Singles</a> von Runevakar.
 </p>
 
 </section>
@@ -671,18 +681,29 @@ Epilogue – The Last Gate
 </main>
 
 
-<section class="more-releases">
+<section class="more-releases" id="singles" aria-labelledby="singles-title">
+<h2 id="singles-title">SINGLES</h2>
+<div class="single-grid">
+<article>
+  <div class="album-type">SINGLE · <time datetime="2026-11-20">20. November 2026</time></div>
+  <h3>Blood of the Keepers – Rave Edition</h3>
+  <div class="streaming">
+    <a href="https://open.spotify.com/album/4JEKnKN8pbFWitjyGrFd3V" target="_blank" rel="noopener noreferrer" aria-label="Blood of the Keepers – Rave Edition – Spotify">SPOTIFY</a>
+    <a href="https://music.apple.com/us/album/blood-of-the-keepers-rave-edition-single/6834803853?uo=4" target="_blank" rel="noopener noreferrer" aria-label="Blood of the Keepers – Rave Edition – Apple Music">APPLE MUSIC</a>
+    <a href="https://distrokid.com/hyperfollow/runevakar/blood-of-the-keepers-rave-edition/" target="_blank" rel="noopener noreferrer" aria-label="Blood of the Keepers – Rave Edition – Alle Plattformen">ALLE PLATTFORMEN</a>
+  </div>
+</article>
 
-<h2>
-WEITERE VERÖFFENTLICHUNGEN
-</h2>
-
-<p>
-Neben den Studioalben gehören weitere Veröffentlichungen
-zur Geschichte von Runevakar. Singles, Live-Aufnahmen und
-kommende Musik werden hier ebenfalls ihren Platz finden.
-</p>
-
+<article>
+  <div class="album-type">SINGLE · <time datetime="2026-09-11">11. September 2026</time></div>
+  <h3>I Gave You My Word</h3>
+  <div class="streaming">
+    <a href="https://open.spotify.com/album/1NGy5ju8mILnXSbj84ew73" target="_blank" rel="noopener noreferrer" aria-label="I Gave You My Word – Spotify">SPOTIFY</a>
+    <a href="https://music.apple.com/us/album/i-gave-you-my-word-single/6811436268?uo=4" target="_blank" rel="noopener noreferrer" aria-label="I Gave You My Word – Apple Music">APPLE MUSIC</a>
+    <a href="https://distrokid.com/hyperfollow/runevakar/i-gave-you-my-word/" target="_blank" rel="noopener noreferrer" aria-label="I Gave You My Word – Alle Plattformen">ALLE PLATTFORMEN</a>
+  </div>
+</article>
+</div>
 </section>
 
 
