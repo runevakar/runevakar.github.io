@@ -525,6 +525,11 @@
     #buchtrailer { scroll-margin-top:6rem; }
     .aldryn-trailer-copy { max-width:34rem; }
     @media (max-width:660px) { .aldryn-trailer-grid { grid-template-columns:1fr; text-align:center; } .aldryn-trailer-copy { margin:0 auto; } }
+
+    .aldryn-author-quote { margin:1.15rem 0 1.5rem; padding:.1rem 0 .1rem 1rem; border-inline-start:2px solid #c9aa6a; text-align:left; }
+    .aldryn-author-quote blockquote, .aldryn-author-quote blockquote p { margin:0; }
+    .aldryn-author-quote blockquote { font-style:italic; }
+    .aldryn-author-quote figcaption { margin-top:.65rem; color:#e2c38a; font-size:.9rem; font-style:normal; }
 </style>
 </head>
 
@@ -624,9 +629,11 @@
       </video>
       <div class="book-info aldryn-trailer-copy">
         <h3>Das letzte Licht von Norðr</h3>
-        <p>Mit Runevakar habe ich angefangen, von Aldryn zu erzählen. Aus der Welt, die in den Liedern entstanden ist, wurde mein erster Roman.</p>
+        <figure class="aldryn-author-quote">
+          <blockquote><p>„Zusammen mit Runevakar habe ich angefangen, die Geschichte von Aldryn in Liedern zu erzählen. Aus der Welt, die dabei entstanden ist, wurde mein erster Roman.“</p></blockquote>
+          <figcaption>Timo Finsterbusch</figcaption>
+        </figure>
         <p>Als schwarze Segel vor Norðr auftauchen, muss Einar mit seiner Familie fliehen. Was ihm von seinem Vater bleibt, ist ein Kompass, der ihm einen Weg zeigt, den keine seiner Karten kennt.</p>
-        <p>Timo Finsterbusch</p>
         <a class="small-button" href="/book.html">MEHR ZUM BUCH</a>
       </div>
     </div>
