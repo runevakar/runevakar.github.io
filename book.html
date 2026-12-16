@@ -300,6 +300,17 @@ a {
   color: #070a0c;
 }
 
+.book-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.book-actions .button { margin-top: 0; }
+#bestellen { scroll-margin-top: 6rem; }
+
 /* LESEPROBE */
 
 .preview-box {
@@ -543,10 +554,13 @@ wenn die vertraute Welt hinter ihm zerbricht.
 </p>
 
 <div class="release">
-DEUTSCHE DRUCKAUSGABE
+TASCHENBUCH UND E-BOOK
 </div>
 
-<p><a class="button" href="#leseprobe">ZUR LESEPROBE</a></p>
+<div class="book-actions">
+  <a class="button" href="#bestellen">BUCH BESTELLEN</a>
+  <a class="button" href="#leseprobe">ZUR LESEPROBE</a>
+</div>
 
 </div>
 
@@ -1087,11 +1101,11 @@ CHRONICLES OF ALDRYN ANHÖREN
 </section>
 
 
-<section class="section dark">
+<section class="section dark" id="bestellen" aria-labelledby="bestellen-title">
 
 <div class="section-inner center">
 
-<h2>
+<h2 id="bestellen-title">
 DAS LETZTE LICHT VON NORÐR
 </h2>
 
@@ -1100,12 +1114,12 @@ DIE CHRONIKEN VON ALDRYN
 </div>
 
 <p class="text">
-Die deutsche Druckausgabe ist veröffentlicht.
-Den direkten Bestelllink ergänzen wir, sobald das Buch im epubli-Shop gelistet ist.
+Die deutsche Ausgabe ist als Taschenbuch und E-Book direkt bei epubli erhältlich.
 </p>
 
-<div class="release">
-DEUTSCHE DRUCKAUSGABE
+<div class="book-actions">
+  <a class="button" href="https://www.epubli.com/shop/die-chroniken-von-aldryn-9783565950157">TASCHENBUCH BESTELLEN</a>
+  <a class="button" href="https://www.epubli.com/shop/die-chroniken-von-aldryn-9783565950270">E-BOOK KAUFEN</a>
 </div>
 
 </div>
