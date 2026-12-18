@@ -591,20 +591,56 @@
 </section>
 
 <section class="section" id="weihnachten" aria-labelledby="wintergruss">
+  <style>
+    #weihnachten .winter-video { width: min(100%, 880px); margin: 32px auto 0; }
+    #weihnachten .winter-video-box { border: 1px solid #9f844f; background: #10191e; padding: clamp(18px, 4vw, 40px); text-align: center; }
+    #weihnachten .winter-video-box h3 { margin: 0 0 12px; }
+    #weihnachten .winter-video-box p { max-width: 46ch; margin: 0 auto 16px; }
+    #weihnachten .winter-video-box button { cursor: pointer; font: inherit; background: transparent; color: inherit; }
+    #weihnachten .winter-video iframe { width: 100%; aspect-ratio: 16 / 9; display: block; border: 0; background: #000; }
+    #weihnachten .winter-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 16px 0 0; }
+    #weihnachten .winter-links a { margin: 0; }
+  </style>
   <div class="section-kicker">Weihnachten in Aldryn</div>
   <h2 class="section-title" id="wintergruss">ONE LIGHT IN ALDRYN</h2>
   <div class="winter-story">
     <img src="one-light-in-aldryn-2026.webp" width="860" height="860" loading="lazy" alt="Cover von One Light in Aldryn: Ein leerer Stuhl am Feuer und eine Kerze am Fenster mit Blick auf den verschneiten Fjord">
     <div>
-      <p class="section-text">Erinnert ihr euch an die Melodie, die über den winterlichen Fjord von Aldryn getragen wurde?</p>
-      <p class="section-text">Nun hat sie einen Namen.</p>
-      <p class="section-text">In einer Zeit, in der wir enger zusammenrücken, denken wir auch an diejenigen, deren Platz am Feuer leer geblieben ist. An gemeinsame Erinnerungen, an vertraute Stimmen und an die Menschen, die wir für immer in unseren Herzen tragen.</p>
-      <p class="section-text">Mit „One Light in Aldryn“ möchten wir euch ein ganz besonderes Weihnachtsgeschenk machen.</p>
-      <p class="section-text">Ein Lied zum Innehalten. Zum Erinnern. Zum Fühlen.</p>
-      <p class="section-text"><strong>Am <time datetime="2026-12-18">18. Dezember 2026</time> erscheint unser Weihnachtssong auf allen gängigen Streamingplattformen.</strong></p>
-      <p class="section-text">Von Herzen,<br>Runevakar</p>
+      <p class="section-text">Die Hafenglocken klingen übers winterliche Meer. Der Schnee hat die Wege zugedeckt. Drinnen steht noch ein Stuhl am Feuer, und im Fenster brennt ein Licht.</p>
+      <p class="section-text">„One Light in Aldryn“ ist unser Weihnachtslied für alle, die nicht nach Hause kommen können, und für die Menschen, deren Platz heute Abend leer bleibt.</p>
+      <p class="section-text">Für das Musikvideo kehren wir ins verschneite Aldryn zurück, in die Welt unserer Musik und des Romans <em>Die Chroniken von Aldryn – Das letzte Licht von Norðr</em>.</p>
+      <p class="section-text">Wir wünschen euch ruhige Weihnachtstage.<br>Runevakar</p>
     </div>
   </div>
+  <div class="winter-video">
+    <div class="winter-video-box" id="aldryn-winter-player">
+      <h3>Das offizielle Musikvideo</h3>
+      <p>Erst wenn du das Video lädst, wird eine Verbindung zu YouTube hergestellt.</p>
+      <button type="button" class="small-button" id="aldryn-winter-load" hidden>Video laden</button>
+    </div>
+    <div class="winter-links">
+      <a class="small-button" href="https://www.youtube.com/watch?v=GZV-5c7x_sI" target="_blank" rel="noopener noreferrer">Auf YouTube ansehen</a>
+      <a class="small-button" href="https://open.spotify.com/album/5m9umFFct67cCwAWC02ONR" target="_blank" rel="noopener noreferrer">Spotify</a>
+      <a class="small-button" href="https://music.apple.com/de/album/one-light-in-aldryn/6846734016?i=6846734017" target="_blank" rel="noopener noreferrer">Apple Music</a>
+      <a class="small-button" href="/book.html#leseprobe">Kostenlose Leseprobe</a>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const button = document.getElementById("aldryn-winter-load");
+      button.hidden = false;
+      button.addEventListener("click", () => {
+        const iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube-nocookie.com/embed/GZV-5c7x_sI?autoplay=1";
+        iframe.title = "Runevakar – One Light in Aldryn | Offizielles Musikvideo";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        document.getElementById("aldryn-winter-player").replaceWith(iframe);
+        iframe.focus();
+      }, { once: true });
+    })();
+  </script>
 </section>
 
 <section class="section dark-alt" id="neues-album" aria-labelledby="album-announcement-title">
