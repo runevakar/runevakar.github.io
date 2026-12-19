@@ -1,709 +1,91 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Runevakar | Offizielle Website</title>
-
-  <meta name="description"
-        content="Runevakar – nordische Musik aus der Welt von Aldryn. Musik, Videos, Band, Die Chroniken von Aldryn und mehr.">
-
-  <link rel="alternate" hreflang="de" href="https://runevakar.de/">
-  <link rel="alternate" hreflang="en" href="https://runevakar.de/en.html">
-  <link rel="alternate" hreflang="no" href="https://runevakar.de/no.html">
-  <link rel="alternate" hreflang="x-default" href="https://runevakar.de/">
-
-  <script defer
-          src="https://cloud.umami.is/script.js"
-          data-website-id="929e0009-cfee-4d05-bfa6-4b46bf055d08">
-  </script>
-
-  <style>
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      background: #070a0c;
-      color: #f1eee7;
-      font-family: Georgia, "Times New Roman", serif;
-    }
-
-    a {
-      color: inherit;
-    }
-
-    .topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 1000;
-      background: rgba(5,8,10,.94);
-      border-bottom: 1px solid rgba(201,170,106,.32);
-      backdrop-filter: blur(10px);
-    }
-
-    .nav-inner {
-      max-width: 1400px;
-      margin: auto;
-      min-height: 70px;
-      padding: 0 25px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 25px;
-    }
-
-    .brand {
-      text-decoration: none;
-      font-size: 21px;
-      letter-spacing: 4px;
-      white-space: nowrap;
-    }
-
-    .desktop-nav {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .desktop-nav a {
-      text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: #d5d0c5;
-    }
-
-    .desktop-nav a:hover {
-      color: #c9aa6a;
-    }
-
-    .languages {
-      display: flex;
-      gap: 5px;
-      margin-left: 10px;
-      padding-left: 16px;
-      border-left: 1px solid rgba(201,170,106,.45);
-    }
-
-    .languages .active {
-      color: #c9aa6a;
-    }
-
-    #menu-toggle {
-      display: none;
-    }
-
-    .menu-button {
-      display: none;
-      width: 46px;
-      height: 46px;
-      cursor: pointer;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(201,170,106,.55);
-      font-family: Arial, sans-serif;
-      font-size: 27px;
-    }
-
-    .mobile-nav {
-      display: none;
-    }
-
-    .hero {
-      padding-top: 70px;
-      background: #070a0c;
-      overflow: hidden;
-    }
-
-    .hero-image {
-      position: relative;
-      width: 100%;
-      max-height: 720px;
-      overflow: hidden;
-    }
-
-    .hero-image img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .hero-image::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(
-          to bottom,
-          rgba(7,10,12,0) 0%,
-          rgba(7,10,12,0) 55%,
-          rgba(7,10,12,.20) 68%,
-          rgba(7,10,12,.72) 88%,
-          #070a0c 100%
-        );
-      pointer-events: none;
-    }
-
-    .hero-content {
-      position: relative;
-      z-index: 2;
-      max-width: 1000px;
-      margin: -145px auto 0;
-      padding: 0 25px 75px;
-      text-align: center;
-    }
-
-    .runes {
-      color: #c9aa6a;
-      font-size: 23px;
-      letter-spacing: 14px;
-      margin-bottom: 20px;
-      text-shadow:
-        0 2px 8px #000,
-        0 4px 18px #000;
-    }
-
-    h1 {
-      font-size: clamp(52px, 7vw, 90px);
-      letter-spacing: 9px;
-      font-weight: normal;
-      text-shadow:
-        0 2px 6px #000,
-        0 5px 22px #000;
-    }
-
-    .subtitle {
-      margin-top: 15px;
-      color: #d0ae67;
-      font-size: clamp(16px, 2vw, 24px);
-      letter-spacing: 5px;
-      text-shadow:
-        0 2px 8px #000,
-        0 4px 15px #000;
-    }
-
-    .quote {
-      margin-top: 42px;
-      font-style: italic;
-      font-size: clamp(19px, 2vw, 27px);
-      line-height: 1.6;
-      text-shadow: 0 2px 10px #000;
-    }
-
-    .section {
-      padding: 95px 25px;
-      text-align: center;
-    }
-
-    .dark {
-      background: #080b0d;
-    }
-
-    .dark-alt {
-      background: #0b0f12;
-    }
-
-    .section-title {
-      font-size: clamp(34px, 6vw, 55px);
-      letter-spacing: 5px;
-      line-height: 1.1;
-      margin-bottom: 14px;
-    }
-
-    .section-kicker {
-      color: #c9aa6a;
-      font-size: 18px;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      margin-bottom: 38px;
-    }
-
-    .section-text {
-      max-width: 800px;
-      margin: auto;
-      color: #cec9be;
-      font-size: 19px;
-      line-height: 1.9;
-    }
-
-    .buttons {
-      width: min(100%, 650px);
-      margin: 42px auto 0;
-    }
-
-    .button {
-      display: block;
-      margin: 17px 0;
-      padding: 19px 20px;
-      border: 1px solid #9f844f;
-      text-decoration: none;
-      letter-spacing: 2px;
-      font-weight: bold;
-      transition: .25s;
-    }
-
-    .button:hover {
-      background: #9f844f;
-      color: #070a0c;
-    }
-
-    .small-button {
-      display: inline-block;
-      margin-top: 30px;
-      padding: 15px 25px;
-      border: 1px solid #9f844f;
-      text-decoration: none;
-      letter-spacing: 2px;
-      font-weight: bold;
-      transition: .25s;
-    }
-
-    .small-button:hover {
-      background: #9f844f;
-      color: #070a0c;
-    }
-
-    .book-preview {
-      max-width: 980px;
-      margin: 45px auto 0;
-      display: grid;
-      grid-template-columns: .75fr 1.25fr;
-      align-items: center;
-      gap: 50px;
-      text-align: left;
-    }
-
-    .book-cover {
-      display: block;
-      width: 100%;
-      max-width: 300px;
-      margin: auto;
-      border: 1px solid rgba(201,170,106,.55);
-      box-shadow: 0 18px 50px rgba(0,0,0,.45);
-    }
-
-    .book-info h3 {
-      font-size: clamp(27px, 4vw, 42px);
-      letter-spacing: 3px;
-      margin-bottom: 15px;
-    }
-
-    .book-info p {
-      color: #cec9be;
-      font-size: 18px;
-      line-height: 1.8;
-    }
-
-    footer {
-      padding: 45px 20px;
-      text-align: center;
-      border-top: 1px solid #34302a;
-      background: #050708;
-      color: #9e927e;
-      font-size: 13px;
-      letter-spacing: 2px;
-    }
-
-    .footer-links {
-      margin-bottom: 22px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 18px;
-    }
-
-    .footer-links a {
-      color: #c9aa6a;
-      text-decoration: none;
-      font-family: Arial, sans-serif;
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 1.5px;
-    }
-
-    .footer-links a:hover {
-      color: #f1eee7;
-    }
-
-    @media (max-width: 850px) {
-      .desktop-nav {
-        display: none;
-      }
-
-      .menu-button {
-        display: flex;
-      }
-
-      .nav-inner {
-        min-height: 62px;
-        padding: 0 15px;
-      }
-
-      .brand {
-        font-size: 18px;
-      }
-
-      .mobile-nav {
-        position: absolute;
-        top: 62px;
-        left: 0;
-        width: 100%;
-        padding: 18px 20px 25px;
-        background: rgba(5,8,10,.99);
-        border-bottom: 1px solid rgba(201,170,106,.42);
-      }
-
-      #menu-toggle:checked ~ .mobile-nav {
-        display: block;
-      }
-
-      .mobile-nav a {
-        display: block;
-        padding: 15px 8px;
-        text-decoration: none;
-        font-family: Arial, sans-serif;
-        font-size: 15px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        border-bottom: 1px solid rgba(255,255,255,.08);
-      }
-
-      .mobile-languages {
-        display: flex;
-        gap: 8px;
-        margin-top: 16px;
-      }
-
-      .mobile-languages a {
-        flex: 1;
-        text-align: center;
-        border: 1px solid rgba(201,170,106,.4);
-      }
-
-      .mobile-languages .active {
-        color: #c9aa6a;
-      }
-
-      .hero {
-        padding-top: 62px;
-      }
-
-      .hero-image {
-        max-height: none;
-      }
-
-      .hero-image img {
-        width: 100%;
-        height: auto;
-      }
-
-      .hero-image::after {
-        background:
-          linear-gradient(
-            to bottom,
-            rgba(7,10,12,0) 0%,
-            rgba(7,10,12,0) 45%,
-            rgba(7,10,12,.30) 65%,
-            rgba(7,10,12,.82) 86%,
-            #070a0c 100%
-          );
-      }
-
-      .hero-content {
-        margin-top: -55px;
-        padding: 0 18px 55px;
-      }
-
-      .runes {
-        font-size: 15px;
-        letter-spacing: 7px;
-      }
-
-      h1 {
-        font-size: 42px;
-        letter-spacing: 4px;
-      }
-
-      .subtitle {
-        font-size: 14px;
-        letter-spacing: 2.5px;
-        line-height: 1.5;
-      }
-
-      .quote {
-        font-size: 18px;
-        margin-top: 34px;
-      }
-
-      .section {
-        padding: 70px 20px;
-      }
-
-      .section-title {
-        font-size: 34px;
-      }
-
-      .section-text {
-        font-size: 18px;
-      }
-
-      .book-preview {
-        grid-template-columns: 1fr;
-        gap: 35px;
-        text-align: center;
-      }
-
-      .book-cover {
-        max-width: 270px;
-      }
-
-      .footer-links {
-        flex-direction: column;
-        gap: 12px;
-      }
-    }
-
-    .album-announcement-image {
-      display: block;
-      width: 100%;
-      max-width: 1080px;
-      height: auto;
-      margin: 0 auto 28px;
-      border: 1px solid rgba(201,170,106,.32);
-    }
-
-    #weihnachten {
-      scroll-margin-top: 5rem;
-      background: radial-gradient(ellipse at top, #142634, #070a0c 80%);
-      border-block: 1px solid rgba(201,170,106,.22);
-    }
-
-    #weihnachten .section-kicker { margin-bottom: 1rem; }
-    #weihnachten .section-title {
-      font-size: clamp(1.75rem, 5vw, 3.25rem);
-      letter-spacing: .05em;
-      margin-bottom: 1.65rem;
-      text-wrap: balance;
-    }
-    #weihnachten p { max-width: 39rem; text-wrap: pretty; }
-    #weihnachten p + p { margin-top: 1rem; }
-    #weihnachten strong { color: #e2c38a; }
-    #weihnachten .winter-story {
-      display: grid;
-      gap: clamp(1.5rem, 4vw, 3.5rem);
-      align-items: center;
-      max-width: 70rem;
-      margin: 2rem auto 0;
-    }
-    #weihnachten img {
-      width: min(100%, 27rem);
-      height: auto;
-      justify-self: center;
-      border: 1px solid rgba(201,170,106,.35);
-      box-shadow: 0 1rem 3rem #0007;
-    }
-    @media (min-width: 57rem) {
-      #weihnachten .winter-story { grid-template-columns: 2fr 3fr; text-align: left; }
-    }
-
-  
-    .aldryn-trailer { display:block; width:100%; max-width:19rem; height:auto; aspect-ratio:512 / 906; margin:0 auto; border-radius:12px; background:#0b0b0b; }
-    .aldryn-trailer-grid { display:grid; grid-template-columns:minmax(0,19rem) minmax(0,1fr); align-items:center; gap:clamp(1.5rem,5vw,4rem); max-width:55rem; margin:2rem auto 0; text-align:left; }
-    #buchtrailer { scroll-margin-top:6rem; }
-    .aldryn-trailer-copy { max-width:34rem; }
-    @media (max-width:660px) { .aldryn-trailer-grid { grid-template-columns:1fr; text-align:center; } .aldryn-trailer-copy { margin:0 auto; } }
-
-    .aldryn-author-quote { margin:1.15rem 0 1.5rem; padding:.1rem 0 .1rem 1rem; border-inline-start:2px solid #c9aa6a; text-align:left; }
-    .aldryn-author-quote blockquote, .aldryn-author-quote blockquote p { margin:0; }
-    .aldryn-author-quote blockquote { font-style:italic; }
-    .aldryn-author-quote figcaption { margin-top:.65rem; color:#e2c38a; font-size:.9rem; font-style:normal; }
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Runevakar | Musik aus der Welt von Aldryn</title>
+<meta name="description" content="Nordische Musik von Runevakar. Hör Ancient Pines, entdecke das Album What We Carry und lies in den Chroniken von Aldryn.">
+<meta name="theme-color" content="#0b0e10">
+<link rel="canonical" href="https://runevakar.de/">
+<link rel="alternate" hreflang="de" href="https://runevakar.de/">
+<link rel="alternate" hreflang="en" href="https://runevakar.de/en.html">
+<link rel="alternate" hreflang="no" href="https://runevakar.de/no.html">
+<link rel="alternate" hreflang="x-default" href="https://runevakar.de/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Runevakar | Musik aus der Welt von Aldryn">
+<meta property="og:description" content="Nordische Musik von Runevakar. Hör Ancient Pines, entdecke das Album What We Carry und lies in den Chroniken von Aldryn.">
+<meta property="og:url" content="https://runevakar.de/">
+<meta property="og:image" content="https://runevakar.de/home-assets/aldryn-panorama.webp">
+<link rel="stylesheet" href="/home-assets/home.css">
+<script defer src="/home-assets/home.js"></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="929e0009-cfee-4d05-bfa6-4b46bf055d08"></script>
 </head>
-
 <body>
-
-<header class="topbar">
-  <div class="nav-inner">
-    <a href="/" class="brand">RUNEVAKAR</a>
-
-    <nav class="desktop-nav">
-      <a href="/music.html">Musik</a>
-      <a href="/videos.html">Videos</a>
-      <a href="/band.html">Band</a>
-      <a href="/aldryn.html">Aldryn</a>
-      <a href="/book.html">Buch</a>
-      <a href="/gallery.html">Galerie</a>
-      <a href="/shop.html">Shop</a>
-
-      <div class="languages">
-        <a href="/" class="active">DE</a>
-        <a href="/en.html">EN</a>
-        <a href="/no.html">NO</a>
-      </div>
-    </nav>
-
-    <input type="checkbox" id="menu-toggle">
-
-    <label for="menu-toggle" class="menu-button" aria-label="Menü öffnen">☰</label>
-
-    <nav class="mobile-nav">
-      <a href="/music.html">Musik</a>
-      <a href="/videos.html">Videos</a>
-      <a href="/band.html">Band</a>
-      <a href="/aldryn.html">Aldryn</a>
-      <a href="/book.html">Buch</a>
-      <a href="/gallery.html">Galerie</a>
-      <a href="/shop.html">Shop</a>
-
-      <div class="mobile-languages">
-        <a href="/" class="active">DE</a>
-        <a href="/en.html">EN</a>
-        <a href="/no.html">NO</a>
-      </div>
-    </nav>
+<a class="skip" href="#main">Zum Inhalt</a>
+<header class="top">
+  <div class="wrap navline">
+    <a class="brand" href="/" aria-label="Runevakar · Startseite">RUNEVAKAR</a>
+    <nav class="nav" aria-label="Menü"><a href="/music.html">Musik</a><a href="/videos.html">Videos</a><a href="/book.html">Buch</a><a href="/aldryn.html">Welt von Aldryn</a><a href="/shop.html">Shop</a></nav>
+    <div class="navside">
+      <nav class="languages" aria-label="Sprache"><a href="/" hreflang="de" lang="de" aria-label="Deutsch" aria-current="page">DE</a><a href="/en.html" hreflang="en" lang="en" aria-label="English">EN</a><a href="/no.html" hreflang="no" lang="no" aria-label="Norsk">NO</a></nav>
+      <details class="mobile"><summary>Menü <span aria-hidden="true">☰</span></summary><nav class="mobile-links" aria-label="Menü"><a href="/music.html">Musik</a><a href="/videos.html">Videos</a><a href="/book.html">Buch</a><a href="/aldryn.html">Welt von Aldryn</a><a href="/shop.html">Shop</a></nav></details>
+    </div>
   </div>
 </header>
-
-<section class="hero">
-  <div class="hero-image">
-    <img src="/aldryn1.png" alt="Die Welt von Aldryn">
-  </div>
-
-  <div class="hero-content">
-    <div class="runes">ᚱ ᚢ ᚾ ᛖ ᚹ ᚨ ᚲ ᚨ ᚱ</div>
-    <h1>RUNEVAKAR</h1>
-    <div class="subtitle">MUSIK AUS DER WELT VON ALDRYN</div>
-    <div class="quote">„Aus Geschichten wird Musik.<br>Aus Musik wird eine Welt.“</div>
-  </div>
-</section>
-
-<section class="section" id="weihnachten" aria-labelledby="wintergruss">
-  <style>
-    #weihnachten .winter-video { width: min(100%, 880px); margin: 32px auto 0; }
-    #weihnachten .winter-video-box { border: 1px solid #9f844f; background: #10191e; padding: clamp(18px, 4vw, 40px); text-align: center; }
-    #weihnachten .winter-video-box h3 { margin: 0 0 12px; }
-    #weihnachten .winter-video-box p { max-width: 46ch; margin: 0 auto 16px; }
-    #weihnachten .winter-video-box button { cursor: pointer; font: inherit; background: transparent; color: inherit; }
-    #weihnachten .winter-video iframe { width: 100%; aspect-ratio: 16 / 9; display: block; border: 0; background: #000; }
-    #weihnachten .winter-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; margin: 16px 0 0; }
-    #weihnachten .winter-links a { margin: 0; }
-  </style>
-  <div class="section-kicker">Weihnachten in Aldryn</div>
-  <h2 class="section-title" id="wintergruss">ONE LIGHT IN ALDRYN</h2>
-  <div class="winter-story">
-    <img src="one-light-in-aldryn-2026.webp" width="860" height="860" loading="lazy" alt="Cover von One Light in Aldryn: Ein leerer Stuhl am Feuer und eine Kerze am Fenster mit Blick auf den verschneiten Fjord">
+<main id="main">
+  <section class="hero" aria-labelledby="runevakar-title">
+    <picture><source media="(max-width: 640px)" srcset="/home-assets/aldryn-mobile.webp"><img src="/home-assets/aldryn-panorama.webp" alt="Verschneites Tal in Aldryn" width="1536" height="1024" fetchpriority="high"></picture>
+    <div class="wrap hero-copy">
+      <p class="eyebrow">Musik aus der Welt von Aldryn</p>
+      <h1 id="runevakar-title">RUNEVAKAR</h1>
+      <p class="hero-line">Aus Geschichten wird Musik. Aus Musik wird eine Welt.</p>
+      <div class="buttons"><a href="#anhoeren" class="btn primary" data-umami-event="home-listen">Jetzt Musik hören</a><a href="/book.html#leseprobe" class="btn" data-umami-event="home-reading-sample">Kostenlose Leseprobe</a></div>
+    </div>
+  </section>
+  <section id="anhoeren" class="wrap listening" aria-labelledby="ancient-title">
+    <img src="/home-assets/ancient-pines.webp" alt="Kiefernwald von oben" width="690" height="460" loading="lazy" decoding="async" class="song-art">
+    <div class="song-details">
+      <p class="eyebrow">Hör als Erstes</p>
+      <h2 id="ancient-title">Ancient Pines</h2>
+      <p>Mit Ancient Pines beginnt dein Weg nach Aldryn.</p>
+      <div class="buttons"><a href="https://open.spotify.com/track/2IJa9IGHhTgsRzbMwCUbHu" class="btn primary" data-umami-event="ancient-pines-spotify" target="_blank" rel="noopener noreferrer">Auf Spotify hören</a><a href="https://music.apple.com/de/album/ancient-pines/6795321758?i=6795321763" class="btn" data-umami-event="ancient-pines-apple" target="_blank" rel="noopener noreferrer">Auf Apple Music hören</a><a href="/music.html" class="btn">Alle Veröffentlichungen</a></div>
+    </div>
+  </section>
+  <section class="wrap discover" aria-labelledby="discover-title">
+    <div class="discover-head"><h2 id="discover-title">Entdecke Aldryn</h2><p class="intro">Ein neuer Song, ein kommendes Album und der Roman hinter der Musik.</p></div>
+    <div class="cards">
+      <article class="card winter">
+        <div class="card-media"><img src="/one-light-in-aldryn-2026.webp" alt="Cover von One Light in Aldryn" width="860" height="860" loading="lazy" decoding="async"></div>
+        <div class="card-content"><p class="eyebrow">Winter in Aldryn</p><h3>One Light in Aldryn</h3><p>Ein Weihnachtslied für alle, die nicht nach Hause kommen, und für jene, die ein Licht im Fenster brennen lassen.</p><a href="#weihnachten" class="btn" data-umami-event="winter-video">Musikvideo ansehen</a></div>
+      </article>
+      <article class="card album" id="neues-album">
+        <div class="card-media"><img src="/what-we-carry-ankuendigung.webp" alt="Nordische Halle im Feuerschein" width="1536" height="864" loading="lazy" decoding="async"></div>
+        <div class="card-content"><p class="eyebrow">Neues Album · 29. Januar 2027</p><h3>What We Carry</h3><p>Das zweite Kapitel von Chronicles of Aldryn.</p><a href="https://distrokid.com/hyperfollow/runevakar/chronicles-of-aldryn--part-ii-what-we-carry" class="btn" data-umami-event="what-we-carry-presave" target="_blank" rel="noopener noreferrer">Auf Spotify vormerken</a></div>
+      </article>
+      <article class="card book" id="buchtrailer">
+        <div class="card-media"><img src="/home-assets/last-light-book.webp" alt="Cover der deutschen Chroniken von Aldryn" width="414" height="630" loading="lazy" decoding="async"></div>
+        <div class="card-content"><p class="eyebrow">Der Roman · Deutsche Ausgabe</p><h3>Die Chroniken von Aldryn</h3><p>Als schwarze Segel vor Norðr auftauchen, muss Einar mit seiner Familie fliehen.</p><a href="/book.html" class="btn" data-umami-event="home-book-details">Zum Buch</a><a href="/book.html#buchtrailer" class="inline">Buchtrailer ansehen</a></div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap video" id="weihnachten" aria-labelledby="wintergruss">
     <div>
-      <p class="section-text">Die Hafenglocken klingen übers winterliche Meer. Der Schnee hat die Wege zugedeckt. Drinnen steht noch ein Stuhl am Feuer, und im Fenster brennt ein Licht.</p>
-      <p class="section-text">„One Light in Aldryn“ ist unser Weihnachtslied für alle, die nicht nach Hause kommen können, und für die Menschen, deren Platz heute Abend leer bleibt.</p>
-      <p class="section-text">Für das Musikvideo kehren wir ins verschneite Aldryn zurück, in die Welt unserer Musik und des Romans <em>Die Chroniken von Aldryn – Das letzte Licht von Norðr</em>.</p>
-      <p class="section-text">Wir wünschen euch ruhige Weihnachtstage.<br>Runevakar</p>
+      <p class="eyebrow">Das offizielle Musikvideo</p><h2 id="wintergruss">One Light in Aldryn</h2>
+      <div class="buttons"><a href="https://www.youtube.com/watch?v=GZV-5c7x_sI" class="btn primary" data-umami-event="winter-youtube" target="_blank" rel="noopener noreferrer">Direkt auf YouTube ansehen</a><a href="https://open.spotify.com/album/5m9umFFct67cCwAWC02ONR" class="btn" data-umami-event="winter-spotify" target="_blank" rel="noopener noreferrer">Spotify</a><a href="https://music.apple.com/de/album/one-light-in-aldryn/6846734016?i=6846734017" class="btn" data-umami-event="winter-apple" target="_blank" rel="noopener noreferrer">Apple Music</a></div>
+      <p class="privacy">Erst beim Laden des Videos wird eine Verbindung zu YouTube hergestellt.</p>
     </div>
-  </div>
-  <div class="winter-video">
-    <div class="winter-video-box" id="aldryn-winter-player">
-      <h3>Das offizielle Musikvideo</h3>
-      <p>Erst wenn du das Video lädst, wird eine Verbindung zu YouTube hergestellt.</p>
-      <button type="button" class="small-button" id="aldryn-winter-load" hidden>Video laden</button>
+    <div class="player">
+      <img src="/one-light-in-aldryn-2026.webp" alt="" width="860" height="860" loading="lazy">
+      <button type="button" class="btn primary video-js" data-load-winter data-frame-title="Das offizielle Musikvideo: One Light in Aldryn">▶ Video laden</button>
     </div>
-    <div class="winter-links">
-      <a class="small-button" href="https://www.youtube.com/watch?v=GZV-5c7x_sI" target="_blank" rel="noopener noreferrer">Auf YouTube ansehen</a>
-      <a class="small-button" href="https://open.spotify.com/album/5m9umFFct67cCwAWC02ONR" target="_blank" rel="noopener noreferrer">Spotify</a>
-      <a class="small-button" href="https://music.apple.com/de/album/one-light-in-aldryn/6846734016?i=6846734017" target="_blank" rel="noopener noreferrer">Apple Music</a>
-      <a class="small-button" href="/book.html#leseprobe">Kostenlose Leseprobe</a>
-    </div>
+  </section>
+  <div class="wrap trail"><a href="/aldryn.html">Welt von Aldryn</a><a href="/band.html">Über Runevakar</a><a href="/gallery.html">Galerie</a><a href="/videos.html">Videos</a></div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></div>
+    <span>© 2026 Runevakar</span>
   </div>
-  <script>
-    (() => {
-      const button = document.getElementById("aldryn-winter-load");
-      button.hidden = false;
-      button.addEventListener("click", () => {
-        const iframe = document.createElement("iframe");
-        iframe.src = "https://www.youtube-nocookie.com/embed/GZV-5c7x_sI?autoplay=1";
-        iframe.title = "Runevakar – One Light in Aldryn | Offizielles Musikvideo";
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-        iframe.allowFullscreen = true;
-        iframe.referrerPolicy = "strict-origin-when-cross-origin";
-        document.getElementById("aldryn-winter-player").replaceWith(iframe);
-        iframe.focus();
-      }, { once: true });
-    })();
-  </script>
-</section>
-
-<section class="section dark-alt" id="neues-album" aria-labelledby="album-announcement-title">
-  <div class="section-kicker">NEUES ALBUM · <time datetime="2027-01-29">29. JANUAR 2027</time></div>
-  <h2 class="section-title" id="album-announcement-title">WHAT WE CARRY</h2>
-  <p class="section-text">Chronicles of Aldryn · Part II</p>
-  <img class="album-announcement-image" src="/what-we-carry-ankuendigung.webp"
-       width="1536" height="864" loading="lazy" decoding="async"
-       alt="Eine nordische Halle im Feuerschein. Durch die offenen Tore fällt Licht aus der verschneiten Landschaft.">
-  <p class="section-text">Das neue Album wächst. Von Tag zu Tag findet ein weiteres Puzzleteil seinen Platz. Zu hören, wie aus all diesen Teilen ein Ganzes wird, erfüllt uns mit Stolz. Wir können es kaum erwarten, es mit euch zu teilen.</p>
-  <p class="section-text"><strong>Seid ihr bereit, dem Ruf von Aldryn zu folgen?</strong></p>
-</section>
-
-<section class="section dark" id="buchtrailer" aria-labelledby="aldryn-book-post-title">
-  <article>
-    <div class="section-kicker">DER OFFIZIELLE BUCHTRAILER</div>
-    <h2 class="section-title" id="aldryn-book-post-title">DIE CHRONIKEN VON ALDRYN</h2>
-    <div class="aldryn-trailer-grid">
-      <video class="aldryn-trailer" controls playsinline preload="none" width="512" height="906" poster="/aldryn-buchtrailer.webp" aria-label="Buchtrailer zu Das letzte Licht von Norðr">
-        <source src="/aldryn-buchtrailer.mp4" type="video/mp4">
-        <a href="/aldryn-buchtrailer.mp4">Buchtrailer als MP4 öffnen</a>
-      </video>
-      <div class="book-info aldryn-trailer-copy">
-        <h3>Das letzte Licht von Norðr</h3>
-        <figure class="aldryn-author-quote">
-          <blockquote><p>„Zusammen mit Runevakar habe ich angefangen, die Geschichte von Aldryn in Liedern zu erzählen. Aus der Welt, die dabei entstanden ist, wurde mein erster Roman.“</p></blockquote>
-          <figcaption>Timo Finsterbusch</figcaption>
-        </figure>
-        <p>Als schwarze Segel vor Norðr auftauchen, muss Einar mit seiner Familie fliehen. Was ihm von seinem Vater bleibt, ist ein Kompass, der ihm einen Weg zeigt, den keine seiner Karten kennt.</p>
-        <a class="small-button" href="/book.html">MEHR ZUM BUCH</a>
-      </div>
-    </div>
-  </article>
-</section>
-
-<section class="section dark">
-  <h2 class="section-title">CHRONICLES OF ALDRYN</h2>
-  <div class="section-kicker">JETZT ANHÖREN</div>
-  <p class="section-text">Kraftvolle nordische Klanglandschaften, cineastisches Storytelling und Geschichten aus der Welt von Aldryn.</p>
-
-  <div class="buttons">
-    <a class="button" href="https://open.spotify.com/intl-de/album/4clftkIcRSf660FCGVtqnO" target="_blank" rel="noopener noreferrer">SPOTIFY</a>
-    <a class="button" href="https://distrokid.com/hyperfollow/runevakar/chronicles-of-aldryn/" target="_blank" rel="noopener noreferrer">ALBUM ANHÖREN</a>
-    <a class="button" href="/music.html">MEHR MUSIK</a>
-  </div>
-</section>
-
-<section class="section dark-alt">
-  <h2 class="section-title">RUNEVAKAR</h2>
-  <div class="section-kicker">FIVE VOICES · ONE JOURNEY · ONE WORLD</div>
-  <p class="section-text">Fünf Musiker. Eine gemeinsame Welt. Runevakar verbindet nordische Klanglandschaften, kraftvolle Stimmen und cineastisches Storytelling mit den Geschichten von Aldryn.</p>
-  <a class="small-button" href="/band.html">DIE BAND ENTDECKEN</a>
-</section>
-
-
-
-<footer>
-  <div class="footer-links">
-    <a href="/impressum.html">IMPRESSUM</a>
-    <a href="/datenschutz.html">DATENSCHUTZ</a>
-  </div>
-  © 2026 RUNEVAKAR · OFFIZIELLE WEBSITE
 </footer>
-
 </body>
 </html>
